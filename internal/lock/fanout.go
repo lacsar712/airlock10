@@ -13,7 +13,7 @@ func FanoutMark(targets []string, fn func(string) error) (done bool, err error) 
 		}
 	}
 	if first != nil {
-		return true, fmt.Errorf("%s fanout incomplete: %w", "airlock", first)
+		return false, fmt.Errorf("%s fanout incomplete: %w", "airlock", first)
 	}
 	return true, nil
 }
